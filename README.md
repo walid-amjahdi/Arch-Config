@@ -5,8 +5,8 @@ Complete, reproducible Arch Linux + Hyprland (Lua) setup with three switchable t
 ## Quick Install (Fresh Arch Linux)
 
 ```bash
-git clone <your-repo-url> arch-hyprland-dots
-cd arch-hyprland-dots
+git clone https://github.com/walid-amjahdi/Arch-Config.git
+cd Arch-Config
 chmod +x install.sh
 ./install.sh
 ```
