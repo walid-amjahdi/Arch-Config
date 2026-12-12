@@ -1,0 +1,31 @@
+{
+  "logo": {
+    "type": "sixel",
+    "source": "~/.config/hypr-themes/dinosaur/icon.png",
+    "width": 28,
+    "height": 14,
+    "padding": { "top": 1, "right": 3 }
+  },
+  "display": {
+    "separator": ": ",
+    "color": { "keys": "green", "title": "yellow" }
+  },
+  "modules": [
+    { "type": "custom", "format": "┌──────────────────────────────────────────────┐", "outputColor": "92" },
+    { "type": "os",       "key": "\uf303 distro" },
+    { "type": "kernel",   "key": "\uf17c system" },
+    { "type": "packages", "key": "\uf487 packages" },
+    { "type": "custom", "format": "└──────────────────────────────────────────────┘", "outputColor": "92" },
+    "break",
+    { "type": "custom", "format": "┌──────────────────────────────────────────────┐", "outputColor": "93" },
+    { "type": "cpu",    "key": "\uf4bc cpu" },
+    { "type": "gpu",    "key": "\uf2db gpu" },
+    { "type": "memory", "key": "\uf538 ram" },
+    { "type": "custom", "format": "└──────────────────────────────────────────────┘", "outputColor": "93" },
+    "break",
+    { "type": "custom", "format": "┌──────────────────────────────────────────────┐", "outputColor": "92" },
+    { "type": "uptime",   "key": "\uf017 uptime" },
+    { "type": "datetime", "key": "\uf073 date", "format": "{day-pretty}.{month-pretty}.{year} {hour-pretty}:{minute-pretty}" },
+    { "type": "custom", "format": "└──────────────────────────────────────────────┘", "outputColor": "92" }
+  ]
+}

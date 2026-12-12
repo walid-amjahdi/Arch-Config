@@ -1,0 +1,7 @@
+* {{
+    bg:       {background}E6;
+    bg-solid: {background};
+    fg:       {foreground};
+    accent:   {color5};
+    dim:      {color8};
+}}

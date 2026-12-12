@@ -1,0 +1,22 @@
+[options]
+background = 000000
+fullscreen = false
+scaling_mode = shrink
+upscaling_method = linear
+overlay = false
+loop_input = true
+
+[binds]
+q = quit
+<Escape> = quit
+f = fullscreen
+<space> = next
+j = next
+k = prev
+<equal> = zoom 1
+<minus> = zoom -1
+r = reset
+<Shift+R> = rotate by 90
+<Shift+L> = rotate by -90
+h = flip horizontal
+v = flip vertical

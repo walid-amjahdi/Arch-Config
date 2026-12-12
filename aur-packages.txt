@@ -1,0 +1,4 @@
+antigravity-ide
+brave-bin
+python-pywal
+yay-bin

@@ -1,0 +1,52 @@
+@import "../../.cache/wal/colors-waybar.css";
+
+* {
+    font-family: "JetBrainsMono Nerd Font", monospace;
+    font-size: 13px;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+}
+
+window#waybar {
+    background: transparent;
+    color: #cfe8e6;
+}
+
+#workspaces,
+#window,
+#clock,
+#pulseaudio,
+#network,
+#cpu,
+#memory,
+#tray {
+    background: rgba(26, 43, 45, 0.6);
+    color: #cfe8e6;
+    padding: 0 12px;
+    margin: 2px 0;
+    border: 1px solid #2a4b4d;
+    border-radius: 10px;
+}
+
+#workspaces { padding: 0 4px; }
+
+#workspaces button {
+    padding: 0 8px;
+    color: #3a6b6d;
+    background: transparent;
+    border-radius: 8px;
+}
+
+#workspaces button.active {
+    color: #8fd0cf;
+    background: #2a4b4d;
+}
+
+#workspaces button:hover { background: #2a4b4d; }
+
+#clock { font-weight: bold; color: #8fd0cf; }
+#pulseaudio { color: #6fb5b7; }
+#network { color: #5fa88a; }
+#cpu { color: #c9b46a; }
+#memory { color: #4a8b8d; }

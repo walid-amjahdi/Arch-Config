@@ -1,0 +1,25 @@
+{
+  "logo": { "type": "builtin", "source": "arch" },
+  "display": {
+    "separator": ": ",
+    "color": { "keys": "cyan", "title": "cyan" }
+  },
+  "modules": [
+    { "type": "custom", "format": "┌──────────────────────────────────────────────┐", "outputColor": "90" },
+    { "type": "os",       "key": "\uf303 distro" },
+    { "type": "kernel",   "key": "\uf17c system" },
+    { "type": "packages", "key": "\uf487 packages" },
+    { "type": "custom", "format": "└──────────────────────────────────────────────┘", "outputColor": "90" },
+    "break",
+    { "type": "custom", "format": "┌──────────────────────────────────────────────┐", "outputColor": "90" },
+    { "type": "cpu",    "key": "\uf4bc cpu" },
+    { "type": "gpu",    "key": "\uf2db gpu" },
+    { "type": "memory", "key": "\uf538 ram" },
+    { "type": "custom", "format": "└──────────────────────────────────────────────┘", "outputColor": "90" },
+    "break",
+    { "type": "custom", "format": "┌──────────────────────────────────────────────┐", "outputColor": "90" },
+    { "type": "uptime",   "key": "\uf017 uptime" },
+    { "type": "datetime", "key": "\uf073 date", "format": "{day-pretty}.{month-pretty}.{year} {hour-pretty}:{minute-pretty}" },
+    { "type": "custom", "format": "└──────────────────────────────────────────────┘", "outputColor": "90" }
+  ]
+}
