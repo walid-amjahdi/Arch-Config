@@ -1,6 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+if [[ "$EUID" -eq 0 ]]; then
+    echo "Error: Do not run install.sh as root. Run as your normal user with sudo privileges." >&2
+    exit 1
+fi
+
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 CONFIGS_ONLY=false
 
@@ -31,8 +36,8 @@ else
     echo "==> Skipping package installation (--configs-only)"
 fi
 
-echo "==> [3/5] Deploying configs and wallpapers..."
-mkdir -p "$HOME/.config" "$HOME/Pictures/Wallpapers"
+echo "==> [3/5] Deploying configs, directories, and wallpapers..."
+mkdir -p "$HOME/.config" "$HOME/Pictures/Wallpapers" "$HOME/Music" "$HOME/.config/mpd/playlists"
 
 cp -a "$REPO_DIR/home/.bashrc" "$HOME/.bashrc"
 cp -a "$REPO_DIR/home/.bash_profile" "$HOME/.bash_profile"
@@ -61,14 +66,16 @@ if command -v wal >/dev/null 2>&1; then
     wal --theme "$ACTIVE_THEME" -n -q || true
 fi
 
-echo "==> [5/5] Enabling services (VirtualBox & user services)..."
-if systemd-detect-virt -q && [[ "$(systemd-detect-virt)" == "oracle" ]]; then
-    sudo systemctl enable --now vboxservice.service || true
-    sudo usermod -aG vboxsf "$USER" || true
-    [[ -d /media ]] && sudo chmod 755 /media || true
+echo "==> [5/5] Enabling system services, keymap, and bootloader..."
+sudo systemctl enable NetworkManager sddm bluetooth power-profiles-daemon
+sudo localectl set-keymap it
+sudo localectl set-x11-keymap it
+
+if [[ -f /boot/grub/grub.cfg ]]; then
+    sudo grub-mkconfig -o /boot/grub/grub.cfg
 fi
 
 systemctl --user enable mpd.service 2>/dev/null || true
 
 echo ""
-echo "Done! Log out and back in (or reboot if VirtualBox vboxsf was just added), then start Hyprland."
+echo "Done! Reboot now to load the AMD microcode, SDDM, and all system services."
