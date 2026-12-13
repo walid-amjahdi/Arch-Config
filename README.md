@@ -2,7 +2,7 @@
 
 # 🐉 Arch Linux + Hyprland Dotfiles
 
-**A one-command post-install setup for an AMD Ryzen laptop (Ryzen 5 4650U + integrated Radeon graphics, Italian keyboard) on a fresh base Arch Linux install, featuring switchable Teal, Dragon, and Dinosaur themes.**
+**A one-command post-install setup for AMD and Intel laptops (Italian keyboard) on a fresh base Arch Linux install, featuring switchable Teal, Dragon, and Dinosaur themes.**
 
 [![OS](https://img.shields.io/badge/OS-Arch%20Linux-1793D1?style=for-the-badge&logo=arch-linux&logoColor=white)](https://archlinux.org/)
 [![WM](https://img.shields.io/badge/WM-Hyprland%20(Lua)-58E1FF?style=for-the-badge&logo=wayland&logoColor=black)](https://hyprland.org/)
@@ -19,7 +19,7 @@
   - 🩵 **Teal** — Clean original hacker/teal setup (`hacker.png`, compact 0px gaps).
   - 🐉 **Dragon (Shadow Dragon)** — Cool obsidian, slate & steel-blue palette (`#14161b`, `#8ba4b0`, `#c4c7d5`) with a custom 512×512 coiled dragon Fastfetch emblem.
   - 🦖 **Dinosaur (Jurassic)** — Deep forest green & fossil amber palette (`#0d1510`, `#7aa864`, `#d99b26`) with a custom 512×512 T-Rex Fastfetch emblem.
-- **AMD Laptop Ready** — Includes `amd-ucode`, `mesa`, `vulkan-radeon`, `sof-firmware`, `power-profiles-daemon`, `bluetooth`, `brightnessctl`, and Italian (`it`) keyboard layout.
+- **AMD & Intel Ready** — Automatically detects AMD or Intel CPUs (`amd-ucode` / `intel-ucode`) and integrated GPUs (`vulkan-radeon` / `vulkan-intel` + `intel-media-driver`), alongside `mesa`, `sof-firmware`, `power-profiles-daemon`, `bluetooth`, `brightnessctl`, `zram-generator`, and Italian (`it`) keyboard layout. *(NVIDIA GPUs are detected with a warning; NVIDIA drivers must be installed manually.)*
 - **Sixel Fastfetch Logos** — Crisp PNG icons rendered directly inside `foot` via `sixel`.
 - **Windows-Style Clipboard History** (`SUPER + V`) — Floating `cliphist` + `rofi` popup with search, `Enter` to copy, `Alt+D` to delete, and `Alt+C` to clear all.
 - **Dynamic Pywal Integration** — Automatically updates `foot`, `rofi`, and `waybar` colors on theme switch.

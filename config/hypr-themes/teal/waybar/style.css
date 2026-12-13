@@ -20,6 +20,7 @@ window#waybar {
 #network,
 #cpu,
 #memory,
+#battery,
 #tray {
     background: rgba(26, 43, 45, 0.6);
     color: #cfe8e6;
@@ -50,3 +51,7 @@ window#waybar {
 #network { color: #5fa88a; }
 #cpu { color: #c9b46a; }
 #memory { color: #4a8b8d; }
+#battery { color: #5fa88a; }
+#battery.charging { color: #8fd0cf; }
+#battery.warning:not(.charging) { color: #c9b46a; }
+#battery.critical:not(.charging) { color: #c2706f; }

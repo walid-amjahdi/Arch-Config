@@ -18,8 +18,47 @@ echo "    Repo: $REPO_DIR"
 echo "    User: $USER ($HOME)"
 
 if [[ "$CONFIGS_ONLY" == false ]]; then
+    echo "==> Detecting CPU and GPU hardware..."
+    HW_PKGS=()
+
+    if grep -q "AuthenticAMD" /proc/cpuinfo 2>/dev/null; then
+        echo "    CPU: AMD detected -> adding amd-ucode"
+        HW_PKGS+=("amd-ucode")
+    elif grep -q "GenuineIntel" /proc/cpuinfo 2>/dev/null; then
+        echo "    CPU: Intel detected -> adding intel-ucode"
+        HW_PKGS+=("intel-ucode")
+    else
+        echo "    CPU: Unknown vendor -> skipping microcode"
+    fi
+
+    for dev in /sys/bus/pci/devices/*; do
+        [[ -f "$dev/class" && -f "$dev/vendor" ]] || continue
+        DEV_CLASS="$(cat "$dev/class" 2>/dev/null || true)"
+        [[ "$DEV_CLASS" == 0x03* ]] || continue
+        VENDOR="$(cat "$dev/vendor" 2>/dev/null || true)"
+        case "$VENDOR" in
+            0x1002)
+                echo "    GPU: AMD ($VENDOR) detected -> adding vulkan-radeon"
+                HW_PKGS+=("vulkan-radeon")
+                ;;
+            0x8086)
+                echo "    GPU: Intel ($VENDOR) detected -> adding vulkan-intel intel-media-driver"
+                HW_PKGS+=("vulkan-intel" "intel-media-driver")
+                ;;
+            0x10de)
+                echo "    WARNING: NVIDIA GPU ($VENDOR) detected. NVIDIA drivers are not installed automatically."
+                ;;
+            *)
+                echo "    GPU: Other display device ($VENDOR) detected."
+                ;;
+        esac
+    done
+
+    mapfile -t PACKAGES < <(cat "$REPO_DIR/packages.txt"; printf '%s\n' "${HW_PKGS[@]}")
+    mapfile -t PACKAGES < <(printf '%s\n' "${PACKAGES[@]}" | awk 'NF && !seen[$0]++')
+
     echo "==> [1/5] Installing official Arch packages..."
-    sudo pacman -Syu --needed --noconfirm - < "$REPO_DIR/packages.txt"
+    sudo pacman -Syu --needed --noconfirm "${PACKAGES[@]}"
 
     echo "==> [2/5] Installing yay-bin (if missing) and AUR packages..."
     if ! command -v yay >/dev/null 2>&1; then
@@ -66,8 +105,13 @@ if command -v wal >/dev/null 2>&1; then
     wal --theme "$ACTIVE_THEME" -n -q || true
 fi
 
-echo "==> [5/5] Enabling system services, keymap, and bootloader..."
-sudo systemctl enable NetworkManager sddm bluetooth power-profiles-daemon
+echo "==> [5/5] Configuring zram, system services, keymap, and bootloader..."
+sudo tee /etc/systemd/zram-generator.conf >/dev/null <<'EOF'
+[zram0]
+zram-size = min(ram / 2, 4096)
+EOF
+
+sudo systemctl enable NetworkManager sddm bluetooth power-profiles-daemon fstrim.timer systemd-timesyncd
 sudo localectl set-keymap it
 sudo localectl set-x11-keymap it
 
@@ -78,4 +122,4 @@ fi
 systemctl --user enable mpd.service 2>/dev/null || true
 
 echo ""
-echo "Done! Reboot now to load the AMD microcode, SDDM, and all system services."
+echo "Done! Reboot now to load microcode, zram, SDDM, and all system services."

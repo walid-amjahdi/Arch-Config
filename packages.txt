@@ -1,4 +1,4 @@
-amd-ucode
+7zip
 awww
 base
 base-devel
@@ -9,6 +9,7 @@ chafa
 cliphist
 dosfstools
 efibootmgr
+exfatprogs
 fastfetch
 foot
 git
@@ -24,6 +25,8 @@ kitty
 libnotify
 linux
 linux-firmware
+man-db
+man-pages
 mesa
 mpd
 mpv
@@ -32,15 +35,18 @@ networkmanager
 noto-fonts
 noto-fonts-cjk
 noto-fonts-emoji
+ntfs-3g
 openssh
 pipewire
 pipewire-alsa
 pipewire-pulse
 playerctl
 power-profiles-daemon
+qt5-wayland
 qt6-multimedia-ffmpeg
 qt6-svg
 qt6-virtualkeyboard
+qt6-wayland
 rmpc
 rofi
 sddm
@@ -49,8 +55,9 @@ sudo
 swaync
 tcpdump
 ttf-jetbrains-mono-nerd
+unzip
+upower
 vim
-vulkan-radeon
 waybar
 webkit2gtk-4.1
 wireplumber
@@ -61,3 +68,5 @@ xdg-desktop-portal-gtk
 xdg-desktop-portal-hyprland
 xdg-user-dirs
 yazi
+zip
+zram-generator
